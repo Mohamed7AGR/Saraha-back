@@ -15,7 +15,14 @@ import {
 import { optionalAuth, authMiddleware } from "../../common/middleware/index.js";
 import { tokenEnum } from "../../common/enum/index.js";
 
-export const messageController = Router();
+export const messageController = Router({
+  caseSensitive: true,
+  strict: true,
+  mergeParams: true,
+});
+
+
+
 
 //create message
 messageController.post(
